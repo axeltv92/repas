@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation - Service de repas chauds à l'école</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #f18f01;
+            --accent-color: #2e933c;
+            --light-color: #f7f9fc;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f5ff;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6a98d3 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .emoji-header {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .content-section {
+            padding: 40px 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .content-section:nth-child(even) {
+            background-color: var(--light-color);
+        }
+        
+        .content-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            background-color: rgba(74, 111, 165, 0.1);
+            padding: 10px;
+            border-radius: 50%;
+        }
+        
+        .benefits-container, .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .benefit-card, .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover, .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card h3, .feature-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .benefit-card h3 i, .feature-card h3 i {
+            margin-right: 10px;
+        }
+        
+        ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        ul li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "✓";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(to right, rgba(241, 143, 1, 0.1), rgba(46, 147, 60, 0.1));
+            border-left: 5px solid var(--secondary-color);
+            padding: 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 25px 0;
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(46, 147, 60, 0.1) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .conclusion-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+        }
+        
+        .footer .contact-info {
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .content-section {
+                padding: 30px 20px;
+            }
+            
+            .benefits-container, .features-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- En-tête -->
+        <div class="header">
+            <div class="emoji-header">
+                🍎🥦🍗🥘
+            </div>
+            <h1>Projet de service de repas chauds à l'école</h1>
+            <p class="subtitle">Une solution innovante pour soutenir les familles et optimiser l'organisation du dîner</p>
+        </div>
+        
+        <!-- Objet de la présentation -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> Objet de la présentation</h2>
+            <ul>
+                <li>Présenter une piste de réflexion visant la mise en place d'un service de repas chauds à l'école 🏫</li>
+                <li>Explorer un projet permettant de soutenir les familles et d'optimiser l'organisation du dîner, sans que cela devienne une surcharge ⚖️</li>
+            </ul>
+        </div>
+        
+        <!-- Contexte et besoins -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Contexte et besoins</h2>
+            <ul>
+                <li>Charge accrue pour les familles en fin de journée/début de journée 📅</li>
+                <li>Besoin de solutions simples, accessibles et bien structurées ✅</li>
+                <li>Capacité limitée des micro-ondes et temps d'attente important ⏳</li>
+                <li>Volonté d'améliorer l'organisation globale du dîner 🍽️</li>
+            </ul>
+        </div>
+        
+        <!-- Bénéfices pour les élèves et les familles -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-heart"></i> Bénéfices pour les élèves et les familles</h2>
+            <div class="benefits-container">
+                <div class="benefit-card">
+                    <h3><i class="fas fa-smile"></i> Réduction du stress</h3>
+                    <p>Diminution du stress lié à la préparation et à la gestion des lunchs au quotidien.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-utensils"></i> Repas chauds variés</h3>
+                    <p>Accès à des repas chauds nutritifs et diversifiés pour tous les élèves.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-check-circle"></i> Moins d'oublis</h3>
+                    <p>Diminution des oublis et des lunchs incomplets grâce à un système organisé.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Impact organisationnel pour l'école -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-school"></i> Impact organisationnel pour l'école</h2>
+            <ul>
+                <li>Diminution de l'achalandage aux micro-ondes 🔌</li>
+                <li>Meilleure gestion du temps du dîner ⏰</li>
+                <li>Intégration aux routines existantes avec peu d'impact sur la charge du personnel 🔄</li>
+                <li>Encadrement clair et structuré du service (ex. : Bergeron Traiteur) 📋</li>
+            </ul>
+        </div>
+        
+        <!-- Fonctionnement proposé -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> Fonctionnement proposé</h2>
+            <ul>
+                <li>Fonctionnement inspiré d'un modèle existant et fonctionnel avec une réalité similaire à notre école 🎯</li>
+                <li>Système de repérage visuel rapide et efficace pour faciliter la distribution 🏷️</li>
+                <li>Implication possible des élèves de 5e et 6e année dans une optique de responsabilisation et de collaboration 👫</li>
+                <li>Conservation sécuritaire des repas au chaud 🔥</li>
+            </ul>
+        </div>
+        
+        <!-- Gestion 100% en ligne -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-laptop"></i> Gestion 100% en ligne</h2>
+            <div class="highlight-box">
+                <ul>
+                    <li>Plateforme de gestion entièrement en ligne 🌐</li>
+                    <li>Commandes et paiements sécurisés 🔒</li>
+                    <li>Possibilité de commander ou d'annuler jusqu'à 9 h le matin 🕘</li>
+                    <li>Listes automatisées produites après l'heure limite 📋</li>
+                    <li>Aucune gestion d'argent comptant à l'école 💰</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Projet pilote et gestion des risques -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-flask"></i> Projet pilote et gestion des risques</h2>
+            <div class="features-container">
+                <div class="feature-card">
+                    <h3><i class="fas fa-rocket"></i> Phase pilote</h3>
+                    <p>Mise en place d'un projet pilote à petite échelle avec période d'essai pour évaluer le fonctionnement réel du service.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-sliders-h"></i> Ajustements possibles</h3>
+                    <p>Possibilité d'ajustements en cours de projet selon les retours et observations.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-poll"></i> Sondage des parents</h3>
+                    <p>Sondage auprès des parents afin d'évaluer l'intérêt et les besoins réels.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-user-shield"></i> Supervision assurée</h3>
+                    <p>Distribution supervisée avec des rôles clairement définis pour assurer la sécurité et l'efficacité.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Alignement avec les valeurs du CSSBE -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-handshake"></i> Alignement avec les valeurs du CSSBE</h2>
+            <ul>
+                <li><strong>Bienveillance</strong> envers les élèves et leurs familles ainsi que le personnel en place ❤️</li>
+                <li><strong>Respect</strong> des réalités familiales et de la tâche du personnel qui est déjà bien rempli 🙏</li>
+                <li><strong>Collaboration</strong> entre l'école, les élèves, les familles et le personnel 👥</li>
+                <li><strong>Intégrité et loyauté</strong> dans la gestion du service : s'assurer que le projet soit clair et sécurisé en s'accordant une période d'essai 🛡️</li>
+            </ul>
+        </div>
+        
+        <!-- Conclusion -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-flag-checkered"></i> Conclusion</h2>
+            <div class="conclusion-box">
+                <h3>Un projet réaliste, structuré et simple à implanter 🎉</h3>
+                <p>Ce projet est aligné avec les valeurs et les priorités du milieu scolaire. Nous proposons de sonder les parents et de mettre en place un projet pilote sur une période déterminée pour évaluer son impact réel.</p>
+                <p style="margin-top: 15px; font-weight: bold; color: var(--primary-color);">🌟 Une solution gagnante pour les élèves, les familles et l'école ! 🌟</p>
+            </div>
+        </div>
+        
+        <!-- Pied de page -->
+        <div class="footer">
+            <p>Présentation - Projet de service de repas chauds à l'école</p>
+            <p class="contact-info">Pour plus d'informations, contactez l'équipe projet</p>
+            <p style="margin-top: 15px; font-size: 1.5rem;">🍎 🍽️ 🥦 🍗 🥘 🏫</p>
+        </div>
+    </div>
+
+    <script>
+        // Ajout d'une animation simple pour les cartes au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.benefit-card, .feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Animation pour la conclusion
+            const conclusionBox = document.querySelector('.conclusion-box');
+            conclusionBox.style.opacity = '0';
+            conclusionBox.style.transform = 'scale(0.9)';
+            conclusionBox.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                conclusionBox.style.opacity = '1';
+                conclusionBox.style.transform = 'scale(1)';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
